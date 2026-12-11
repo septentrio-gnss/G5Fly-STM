@@ -16,7 +16,7 @@
 [Features](#why-g5fly-stm-on-your-drone) •
 [Getting started](#getting-started-on-an-fpv-drone) •
 [Antenna](#antenna) •
-[Production](#production-and-manufacturing) •
+[Production](PRODUCTION.md) •
 [Design guide](DESIGN.md) •
 [License](#license)
 
@@ -82,7 +82,7 @@ License: <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Comm
 
 ## Getting started on an FPV drone
 
-1. **Get a board**: build it from the production files in [hardware/versions/v1/kicad/production](hardware/versions/v1/kicad/production/) (see [Production and manufacturing](#production-and-manufacturing)).
+1. **Get a board**: order it from the production files in [hardware/versions/v1/kicad/production](hardware/versions/v1/kicad/production/) (see [PRODUCTION.md](PRODUCTION.md)).
 2. **Set the antenna voltage**: solder `JP1` according to your antenna (see [Antenna](#antenna)).
 3. **Flash the firmware**: build and flash AP_Periph using the configuration in [firmware](firmware/).
 4. **Mount it in the stack**: install the board on the 30.5 x 30.5 mm pattern.
@@ -142,19 +142,16 @@ For an overview of the hardware and software integration, see the [MR-MCXN-T1 in
 
 ## Production and manufacturing
 
-For a production build without hardware changes:
+The production files in [hardware/versions/v1/kicad/production](hardware/versions/v1/kicad/production/) are ready for JLCPCB: Gerbers ([G5Fly_STM_v1.zip](hardware/versions/v1/kicad/production/G5Fly_STM_v1.zip)), BOM with LCSC part numbers, and placement file (CPL). They are generated from the KiCad project and match the validated v1 board.
 
-- Use the KiCad project and manufacturing files in [hardware/versions/v1/kicad](hardware/versions/v1/kicad/).
-- Provide the manufacturer with the schematic, PCB files, BOM and CPL.
-- Check the antenna connector type, jumper configuration and power options before assembly.
+The full procedure is in **[PRODUCTION.md](PRODUCTION.md)**: PCB order parameters, part sourcing, consigned mosaic-G5 modules, placement checks and regeneration of the files.
 
 ### JLCPCB requirements
 
-- Keep the default KiCad PCB setup and its calculated impedance settings.
-- Manufacture the board as a 6-layer PCB.
-- `PCB Requirement: User.1 layer should be used as the V-cut guide layer.`
-- Follow the PCB design rules in [hardware/common/design_rules/design-rules.md](hardware/common/design_rules/design-rules.md).
-- Use the [G5Fly_STM_v1 production archive](hardware/versions/v1/kicad/production/G5Fly_STM_v1.zip), prepared for JLCPCB.
+- 6-layer FR-4 PCB, 1.6 mm, OSP finish, epoxy filled & capped vias (all parameters in [PRODUCTION.md](PRODUCTION.md#4-ordering-the-pcb)).
+- Add this remark to the order: `PCB Requirement: User.1 layer should be used as the V-cut guide layer.`
+- The mosaic-G5 (`U1`) is not sold by JLCPCB: it must be sent to JLCPCB as a consigned part before assembly.
+- After an assembly order, check the placement corrected by JLCPCB in the order history.
 
 ## For designers and contributors
 
