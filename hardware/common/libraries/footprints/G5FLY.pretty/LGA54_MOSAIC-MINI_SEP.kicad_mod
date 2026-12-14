@@ -965,7 +965,7 @@
 		(uuid "f82e1cce-3148-4e5a-b494-5006fd8c5d87")
 	)
 	(embedded_fonts no)
-	(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-STM/hardware/common/3d_models/mosaic-G5.STEP"
+	(model "${KIPRJMOD}/../../../common/3d_models/mosaic-G5.STEP"
 		(offset
 			(xyz 8.255 -11.43 0)
 		)

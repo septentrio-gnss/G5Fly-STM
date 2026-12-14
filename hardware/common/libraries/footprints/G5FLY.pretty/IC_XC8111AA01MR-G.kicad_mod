@@ -212,7 +212,7 @@
 		(uuid "b805928c-9a85-4ef7-ac2a-487074d87c2e")
 	)
 	(embedded_fonts no)
-	(model "/home/robbe-martens/internship_septentrio/previous_interns/G5Fly-STM/hardware/common/3d_models/XC8111AA01MR-G--3DModel-STEP-510211.STEP"
+	(model "${KIPRJMOD}/../../../common/3d_models/XC8111AA01MR-G--3DModel-STEP-510211.STEP"
 		(offset
 			(xyz 0 0 0)
 		)
