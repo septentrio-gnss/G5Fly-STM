@@ -20,25 +20,41 @@ This repository contains the hardware design (KiCad), the production files and t
 
 G5Fly STM is part of the [G5Fly](https://github.com/septentrio-gnss/G5Fly) family of open-source Septentrio GNSS boards.
 
-Author: <a href="https://github.com/TheophileRaimbault">Théophile Raimbault</a><br>
-Contributors: <a href="https://github.com/amelaille">Amélie Hidalgo Peryllous</a>, <a href="https://github.com/robbe2000martens">Robbe Martens</a><br>
-Maintainer: Septentrio GNSS GitHub user <githubuser@septentrio.com><br>
-License: <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> and <a href="https://www.oshwa.org/definition/">Open Source Hardware</a><br>
+<table>
+  <tr>
+    <td><strong>Author</strong></td>
+    <td><a href="https://github.com/TheophileRaimbault">Théophile Raimbault</a></td>
+  </tr>
+  <tr>
+    <td><strong>Contributors</strong></td>
+    <td><a href="https://github.com/amelaille">Amélie Hidalgo Peryllous</a>, <a href="https://github.com/robbe2000martens">Robbe Martens</a></td>
+  </tr>
+  <tr>
+    <td><strong>Maintainer</strong></td>
+    <td>Septentrio GNSS GitHub user (<a href="mailto:githubuser@septentrio.com">githubuser@septentrio.com</a>)</td>
+  </tr>
+  <tr>
+    <td><strong>License</strong></td>
+    <td><a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> and <a href="https://www.oshwa.org/definition/">Open Source Hardware</a></td>
+  </tr>
+</table>
 
 <details open>
 <summary><strong>Table of contents</strong></summary>
 
 - [Why G5Fly STM on your drone?](#why-g5fly-stm-on-your-drone)
 - [Who is this repository for?](#who-is-this-repository-for)
-- [Getting started on an FPV drone](#getting-started-on-an-fpv-drone)
+- **[User guide](#user-guide)**
+  - [Getting started on an FPV drone](#getting-started-on-an-fpv-drone)
   - [Interfaces](#interfaces)
-- [Antenna](#antenna)
-  - [Recommended antennas](#recommended-antennas)
-- [Also compatible with the NXP MR-MCXN-T1 hub](#also-compatible-with-the-nxp-mr-mcxn-t1-hub)
-- [Production and manufacturing](#production-and-manufacturing)
-  - [JLCPCB requirements](#jlcpcb-requirements)
-- [For designers and contributors](#for-designers-and-contributors)
-- [Repository structure](#repository-structure)
+  - [Antenna](#antenna)
+  - [Also compatible with the NXP MR-MCXN-T1 hub](#also-compatible-with-the-nxp-mr-mcxn-t1-hub)
+- **[Developer guide](#developer-guide)**
+  - [Production and manufacturing](#production-and-manufacturing)
+  - [Hardware design](#hardware-design)
+  - [Firmware development](#firmware-development)
+  - [Repository structure](#repository-structure)
+  - [Contributing](#contributing)
 - [License](#license)
 
 </details>
@@ -62,20 +78,28 @@ License: <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Comm
 
 ## Who is this repository for?
 
-- **Drone builders** who want to buy, assemble or fly the board as-is: start with the sections below.
-- **Designers** who want to understand the hardware or make a custom version: go to [DESIGN.md](DESIGN.md).
+This documentation has two parts. Pick the one that matches what you want to do.
+
+| | [User guide](#user-guide) | [Developer guide](#developer-guide) |
+|---|---|---|
+| **For** | Drone builders who want to install and fly the board as-is | Hardware and firmware developers who want to manufacture, modify or extend the board |
+| **You will find** | Setup on an FPV drone, interfaces, antenna, MR-MCXN-T1 compatibility | Production files, hardware design, AP_Periph configuration, repository structure, contribution rules |
+
+# User guide
+
+This part explains how to install, connect and use G5Fly STM. You do not need to modify the hardware or the firmware.
 
 ## Getting started on an FPV drone
 
-1. **Get a board**: order it from the production files in [hardware/versions/v1/kicad/production](hardware/versions/v1/kicad/production/) (see [PRODUCTION.md](PRODUCTION.md)).
+1. **Get a board**: have it manufactured from the production files (see [Production and manufacturing](#production-and-manufacturing)).
 2. **Set the antenna voltage**: solder `JP1` according to your antenna (see [Antenna](#antenna)).
 3. **Flash the firmware**: build and flash AP_Periph using the configuration in [firmware](firmware/).
 4. **Mount it in the stack**: install the board on the 30.5 x 30.5 mm pattern.
 5. **Wire it to the flight controller**: use DroneCAN (recommended) or UART, then power it from the 5 V supply of the stack or via USB on the bench.
-6. **Configure ArduPilot**: enable the DroneCAN GPS in Mission Planner (see [firmware/README.md](firmware/README.md)).
+6. **Configure ArduPilot**: enable the DroneCAN GPS in Mission Planner (see [firmware/README.md](firmware/README.md)). With a PX4 flight controller, set `UAVCAN_ENABLE = 2`, `UAVCAN_SUB_GPS = 1` and `UAVCAN_SUB_MAG = 1` in QGroundControl, then reboot.
 7. **Check before flying**: verify the status LEDs and wait for a valid GNSS fix outdoors.
 
-### Interfaces
+## Interfaces
 
 <p align="center">
   <img src="resources/marketing/flyer_g5fly-stm.jpg" alt="G5Fly STM interfaces: top and bottom views with numbered connectors and the interface table" width="100%">
@@ -93,9 +117,7 @@ License: <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Comm
 - Check the antenna connector and the `JP1` configuration before powering the board.
 - On the drone, route the antenna cable away from the VTX, ESCs and motor wires, and mount the antenna with a clear view of the sky.
 
-<div style="background-color:#ffebee; border-left:5px solid #c62828; padding:10px; border-radius:5px; margin:10px 0;">
-  <strong>Warning:</strong> Solder <code>JP1</code> before using an active antenna. If the jumper is left open, the <code>VANT</code> net is not powered and the antenna may not work, causing a significant loss of GNSS performance. Select only one voltage according to the antenna datasheet.
-</div>
+> **Solder `JP1` before using an active antenna.** If the jumper is left open, the `VANT` net is not powered and the antenna may not work, causing a significant loss of GNSS performance. Select only one voltage according to the antenna datasheet.
 
 <table>
   <tr>
@@ -129,6 +151,10 @@ To get started on the hub, see the [G5Fly NXP repository](https://github.com/sep
 
 For an overview of the hardware and software integration, see the [MR-MCXN-T1 integration slides](resources/mr-mcxn-t1/NXP%20integration%20HW-FW.pdf).
 
+# Developer guide
+
+This part is for developers who want to manufacture the board, understand its design, change the firmware or contribute to the project.
+
 ## Production and manufacturing
 
 The production files in [hardware/versions/v1/kicad/production](hardware/versions/v1/kicad/production/) are ready for JLCPCB: Gerbers ([G5Fly_STM_v1.zip](hardware/versions/v1/kicad/production/G5Fly_STM_v1.zip)), BOM with LCSC part numbers, and placement file (CPL). They are generated from the KiCad project and match the validated v1 board.
@@ -142,7 +168,7 @@ The full procedure is in **[PRODUCTION.md](PRODUCTION.md)**: PCB order parameter
 - The mosaic-G5 (`U1`) is not sold by JLCPCB: it must be sent to JLCPCB as a consigned part before assembly.
 - After an assembly order, check the placement corrected by JLCPCB in the order history.
 
-## For designers and contributors
+## Hardware design
 
 The detailed hardware design guide is in [DESIGN.md](DESIGN.md). It covers:
 
@@ -150,13 +176,15 @@ The detailed hardware design guide is in [DESIGN.md](DESIGN.md). It covers:
 - Component selection and board organization
 - How to create a custom derivative board
 - Manufacturing and validation recommendations
-- AP_Periph firmware configuration and DroneCAN bring-up
 
 Useful resources:
 
 - STM32 schematic: [resources/schematics/G5FLY_STM_schematics.pdf](resources/schematics/G5FLY_STM_schematics.pdf)
 - Block diagram: [resources/schematics/G5Fly_STM32_drawio.png](resources/schematics/G5Fly_STM32_drawio.png)
-- Contribution rules: [GUIDELINES.md](GUIDELINES.md) and [VERSIONING.md](VERSIONING.md)
+
+## Firmware development
+
+The STM32G473 runs ArduPilot AP_Periph. The board configuration (`hwdef.dat`, `defaults.parm`) is in [firmware](firmware), and the build and DroneCAN bring-up steps are in [firmware/README.md](firmware/README.md) and [DESIGN.md](DESIGN.md).
 
 ## Repository structure
 
@@ -164,7 +192,11 @@ Useful resources:
 - [firmware](firmware): AP_Periph configuration (`hwdef.dat`, `defaults.parm`)
 - [resources](resources): photos, marketing visuals, schematics and MR-MCXN-T1 integration documents
 
-## License
+## Contributing
+
+Read [GUIDELINES.md](GUIDELINES.md) before contributing, and [VERSIONING.md](VERSIONING.md) for the board versions and the changes between them.
+
+# License
 
 The G5Fly hardware design files (schematics, PCB layouts, production files) and documentation are released under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0). See the [LICENSE](LICENSE) file for the full text.
 
