@@ -1,8 +1,7 @@
+<a name="readme-top"></a>
 <div align="center">
 
-<img src="resources/marketing/Logo_G5Fly_line.png" alt="G5Fly logo" width="60%">
-
-# G5Fly STM
+<img src="resources/marketing/flyer-marketing-stm.jpg" alt="G5Fly STM: plug-and-play Septentrio GNSS for drones, with a Septentrio mosaic-G5 and an STM32G473 running ArduPilot AP_Periph, for any 30.5 x 30.5 mm flight controller" width="100%">
 
 **Open-source Septentrio GNSS board for FPV drones.**
 
@@ -13,41 +12,20 @@
 ![DroneCAN](https://img.shields.io/badge/Interface-DroneCAN-purple.svg)
 ![KiCad](https://img.shields.io/badge/Made%20with-KiCad-314CB0.svg)
 
-[Features](#why-g5fly-stm-on-your-drone) •
-[Getting started](#getting-started-on-an-fpv-drone) •
-[Antenna](#antenna) •
-[Production](PRODUCTION.md) •
-[Design guide](DESIGN.md) •
-[License](#license)
-
 </div>
 
 G5Fly STM puts a Septentrio Mosaic-G5 GNSS receiver on a 30.5 x 30.5 mm FPV stack board. It mounts directly in your drone's stack and connects to your ArduPilot flight controller over DroneCAN or UART. An STM32G473 runs the AP_Periph firmware on board.
 
 This repository contains the hardware design (KiCad), the production files and the AP_Periph firmware configuration.
 
+G5Fly STM is part of the [G5Fly](https://github.com/septentrio-gnss/G5Fly) family of open-source Septentrio GNSS boards.
+
 Author: <a href="https://github.com/TheophileRaimbault">Théophile Raimbault</a><br>
 Contributors: <a href="https://github.com/amelaille">Amélie Hidalgo Peryllous</a>, <a href="https://github.com/robbe2000martens">Robbe Martens</a><br>
 Maintainer: Septentrio GNSS GitHub user <githubuser@septentrio.com><br>
 License: <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a> and <a href="https://www.oshwa.org/definition/">Open Source Hardware</a><br>
 
-<p align="center">
-  <img src="resources/marketing/flyer_g5fly-stm.jpg" alt="G5Fly STM FPV GNSS board" width="100%">
-</p>
-
-<table>
-  <tr>
-    <td align="center"><img src="resources/board/G5Fly-STM_fpv_top.png" alt="G5Fly STM top view" width="300"><br><strong>Top</strong></td>
-    <td align="center"><img src="resources/board/G5Fly-STM_fpv_bottom.png" alt="G5Fly STM bottom view" width="300"><br><strong>Bottom</strong></td>
-  </tr>
-</table>
-
-<p align="center">
-  <img src="resources/board/G5Fly-STM_onstack.png" alt="G5Fly STM mounted in an FPV stack" width="80%"><br>
-  <em>G5Fly STM mounted in a 30.5 x 30.5 mm FPV stack</em>
-</p>
-
-<details>
+<details open>
 <summary><strong>Table of contents</strong></summary>
 
 - [Why G5Fly STM on your drone?](#why-g5fly-stm-on-your-drone)
@@ -74,6 +52,13 @@ License: <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Comm
 - **Flexible antenna power**: 3.3 V or 5 V active antenna supply, selected with a jumper
 - **Fully open source**: schematics, PCB, BOM and firmware configuration
 
+<table>
+  <tr>
+    <td align="center"><img src="resources/board/G5Fly-STM_fpv_top.png" alt="G5Fly STM top view" width="300"><br><strong>Top</strong></td>
+    <td align="center"><img src="resources/board/G5Fly-STM_fpv_bottom.png" alt="G5Fly STM bottom view" width="300"><br><strong>Bottom</strong></td>
+  </tr>
+</table>
+
 
 ## Who is this repository for?
 
@@ -91,6 +76,10 @@ License: <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Comm
 7. **Check before flying**: verify the status LEDs and wait for a valid GNSS fix outdoors.
 
 ### Interfaces
+
+<p align="center">
+  <img src="resources/marketing/flyer_g5fly-stm.jpg" alt="G5Fly STM interfaces: top and bottom views with numbered connectors and the interface table" width="100%">
+</p>
 
 - **DroneCAN**: recommended link to the flight controller
 - **UART**: direct serial link to the flight controller or a companion computer
@@ -186,4 +175,4 @@ You are free to share and adapt this design, including for commercial purposes, 
 
 G5Fly is open-source hardware and follows the [Open Source Hardware Definition](https://www.oshwa.org/definition/).
 
-<p align="right"><a href="#g5fly-stm">Back to top ↑</a></p>
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
