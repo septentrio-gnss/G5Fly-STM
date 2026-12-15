@@ -117,6 +117,7 @@ This part explains how to install, connect and use G5Fly STM. You do not need to
 - Check the antenna connector and the `JP1` configuration before powering the board.
 - On the drone, route the antenna cable away from the VTX, ESCs and motor wires, and mount the antenna with a clear view of the sky.
 
+> [!WARNING]
 > **Solder `JP1` before using an active antenna.** If the jumper is left open, the `VANT` net is not powered and the antenna may not work, causing a significant loss of GNSS performance. Select only one voltage according to the antenna datasheet.
 
 <table>
