@@ -43,6 +43,11 @@ G5Fly STM is part of the [G5Fly](https://github.com/septentrio-gnss/G5Fly) famil
 <summary><strong>Table of contents</strong></summary>
 
 - [Why G5Fly STM on your drone?](#why-g5fly-stm-on-your-drone)
+- [About the project](#about-the-project)
+  - [What is G5Fly?](#what-is-g5fly)
+  - [What is a mosaic-G5 module?](#what-is-a-mosaic-g5-module)
+  - [Who is Septentrio?](#who-is-septentrio)
+  - [Who is STMicroelectronics?](#who-is-stmicroelectronics)
 - [Who is this repository for?](#who-is-this-repository-for)
 - **[User guide](#user-guide)**
   - [Getting started on an FPV drone](#getting-started-on-an-fpv-drone)
@@ -50,6 +55,7 @@ G5Fly STM is part of the [G5Fly](https://github.com/septentrio-gnss/G5Fly) famil
   - [Antenna](#antenna)
   - [Also compatible with the NXP MR-MCXN-T1 hub](#also-compatible-with-the-nxp-mr-mcxn-t1-hub)
 - **[Developer guide](#developer-guide)**
+  - [Deliverables](#deliverables)
   - [Production and manufacturing](#production-and-manufacturing)
   - [Hardware design](#hardware-design)
   - [Firmware development](#firmware-development)
@@ -75,6 +81,37 @@ G5Fly STM is part of the [G5Fly](https://github.com/septentrio-gnss/G5Fly) famil
   </tr>
 </table>
 
+## About the project
+
+### What is G5Fly?
+
+G5Fly is a family of open-source GNSS boards that brings Septentrio's high-precision positioning to drones and mobile robots. Each board combines a Septentrio mosaic-G5 receiver with a microcontroller on a compact board that fits a standard 30.5 x 30.5 mm FPV stack and stacks on the NXP MR-MCXN-T1 hub. G5Fly comes in two variants: [G5Fly STM](https://github.com/septentrio-gnss/G5Fly-STM) and [G5Fly NXP](https://github.com/septentrio-gnss/G5Fly-NXP). This repository is the STM variant.
+
+### What is a mosaic-G5 module?
+
+The [mosaic-G5](https://www.septentrio.com/en/products/gnss-receivers/gnss-receiver-modules) is a compact GNSS receiver module from Septentrio, engineered for high reliability and precise positioning. It tracks all major GNSS constellations (GPS, Galileo, GLONASS, BeiDou) on multiple frequency bands, providing accurate positions while keeping power consumption low.
+
+Several versions of the mosaic-G5 exist for different applications. The G5Fly prototypes are built with a mosaic-G5 P6.
+
+| Features | [mosaic-G5 P1](https://www.septentrio.com/en/products/gnss-receivers/gnss-receiver-modules/mosaic-g5-p1) | [mosaic-G5 P3](https://www.septentrio.com/en/products/gnss-receivers/gnss-receiver-modules/mosaic-G5-P3) | [mosaic-G5 P3H](https://www.septentrio.com/en/products/gnss-receivers/gnss-receiver-modules/mosaic-G5-P3H) | [mosaic-G5 P6](https://www.septentrio.com/en/products/gnss-receivers/gnss-receiver-modules/mosaic-G5-P6) | [mosaic-G5 P8](https://www.septentrio.com/en/products/gnss-receivers/gnss-receiver-modules/mosaic-g5-p8) |
+|---|---|---|---|---|---|
+| Functionality | High-precision positioning | High-precision positioning | High-precision positioning + heading | High-precision positioning + heading | High-precision positioning + heading with top resilience |
+| Use cases | Robotics (e.g. robotic mowers), GIS devices | UAV, commercial mowers, industrial robotics, survey, marine navigation | Marine navigation, machine control, autonomous vehicles, survey | Autonomous vehicles, marine navigation, machine control, survey | Defense, high-end autonomous systems, robotics, marine navigation, survey, machine control |
+| GNSS bands | Triple-band | Quad-band | Quad-band | Quad-band | Quad-band |
+| RTK support | Yes | Yes | Yes | Yes | Yes |
+| Dual antenna | No | No | Yes | Yes | Yes |
+| Heading | No | No | Yes | Yes | Yes |
+| Anti-jamming and anti-spoofing (AIM+) | Basic | Advanced | Advanced | Premium | Ultra (top resilience) |
+
+### Who is Septentrio?
+
+[Septentrio](https://web.septentrio.com/GH-SSN-home) designs, manufactures and sells high-precision, multi-frequency GNSS receivers for demanding applications. Its receivers are used in many industries: UAVs, robotics, automotive, marine, construction, machine control, precision agriculture, surveying, mapping and scientific research. They deliver positioning down to centimeter level and are designed to keep performing in challenging environments.
+
+Septentrio's technology combines advanced GNSS signal processing with [AIM+ (Advanced Interference Monitoring and Mitigation)](https://www.septentrio.com/en/learn-more/advanced-positioning-technology/aim-anti-jamming-protection), which protects your application against jamming (RF interference) and spoofing (malicious attacks).
+
+### Who is STMicroelectronics?
+
+[STMicroelectronics](https://www.st.com/) is a global semiconductor company. Its STM32 microcontrollers are among the most widely used in drone flight controllers and peripherals, and they are natively supported by ArduPilot. G5Fly STM uses an STM32G473 to run ArduPilot AP_Periph.
 
 ## Who is this repository for?
 
@@ -90,6 +127,8 @@ This documentation has two parts. Pick the one that matches what you want to do.
 This part explains how to install, connect and use G5Fly STM. You do not need to modify the hardware or the firmware.
 
 ## Getting started on an FPV drone
+
+> 📖 **Full guide: [firmware/README.md](firmware/README.md)**: firmware build and flashing, mosaic-G5 configuration and ArduPilot parameters.
 
 1. **Get a board**: have it manufactured from the production files (see [Production and manufacturing](#production-and-manufacturing)).
 2. **Set the antenna voltage**: solder `JP1` according to your antenna (see [Antenna](#antenna)).
@@ -156,11 +195,34 @@ For an overview of the hardware and software integration, see the [MR-MCXN-T1 in
 
 This part is for developers who want to manufacture the board, understand its design, change the firmware or contribute to the project.
 
+## Deliverables
+
+This repository provides everything needed to build, use and modify G5Fly STM.
+
+| Category | Files | Description |
+|---|---|---|
+| Hardware design | [G5FLY.kicad_pro](hardware/versions/v1/kicad/G5FLY.kicad_pro) | KiCad project |
+| | [G5FLY.kicad_sch](hardware/versions/v1/kicad/G5FLY.kicad_sch) | KiCad schematic |
+| | [G5FLY.kicad_pcb](hardware/versions/v1/kicad/G5FLY.kicad_pcb) | KiCad layout (6 layers) |
+| | [G5FLY_STM_schematics.pdf](resources/schematics/G5FLY_STM_schematics.pdf) | Schematic in PDF |
+| | [hardware/common/libraries](hardware/common/libraries) | KiCad symbols and footprints |
+| | [hardware/common/3d_models](hardware/common/3d_models) | 3D models of the components, including the [mosaic-G5](hardware/common/3d_models/mosaic-G5.STEP) |
+| | [design-rules.md](hardware/common/design_rules/design-rules.md) | Track, via and clearance rules |
+| Production | [G5Fly_STM_v1.zip](hardware/versions/v1/kicad/production/G5Fly_STM_v1.zip) | Gerber files |
+| | [G5Fly_STM_v1_bom.csv](hardware/versions/v1/kicad/production/G5Fly_STM_v1_bom.csv) | Bill of materials, with LCSC part numbers |
+| | [G5Fly_STM_v1_positions.csv](hardware/versions/v1/kicad/production/G5Fly_STM_v1_positions.csv) | Component placement file (CPL) |
+| Firmware | [hwdef.dat](firmware/SeptentrioG5Fly/hwdef.dat), [defaults.parm](firmware/SeptentrioG5Fly/defaults.parm) | ArduPilot AP_Periph board definition and default parameters |
+| Documentation | [DESIGN.md](DESIGN.md) | Hardware design guide |
+| | [PRODUCTION.md](PRODUCTION.md) | Production and ordering guide |
+| | [firmware/README.md](firmware/README.md) | Firmware build, flashing and configuration |
+| | [VERSIONING.md](VERSIONING.md), [GUIDELINES.md](GUIDELINES.md) | Board versions and contribution rules |
+| | [NXP integration HW-FW.pdf](resources/mr-mcxn-t1/NXP%20integration%20HW-FW.pdf) | MR-MCXN-T1 integration slides |
+
 ## Production and manufacturing
 
-The production files in [hardware/versions/v1/kicad/production](hardware/versions/v1/kicad/production/) are ready for JLCPCB: Gerbers ([G5Fly_STM_v1.zip](hardware/versions/v1/kicad/production/G5Fly_STM_v1.zip)), BOM with LCSC part numbers, and placement file (CPL). They are generated from the KiCad project and match the validated v1 board.
+> 📖 **Full guide: [PRODUCTION.md](PRODUCTION.md)**: PCB order parameters, part sourcing, consigned mosaic-G5 modules, placement checks and regeneration of the production files.
 
-The full procedure is in **[PRODUCTION.md](PRODUCTION.md)**: PCB order parameters, part sourcing, consigned mosaic-G5 modules, placement checks and regeneration of the files.
+The production files in [hardware/versions/v1/kicad/production](hardware/versions/v1/kicad/production/) are ready for JLCPCB: Gerbers ([G5Fly_STM_v1.zip](hardware/versions/v1/kicad/production/G5Fly_STM_v1.zip)), BOM with LCSC part numbers, and placement file (CPL). They are generated from the KiCad project and match the validated v1 board.
 
 ### JLCPCB requirements
 
@@ -171,12 +233,7 @@ The full procedure is in **[PRODUCTION.md](PRODUCTION.md)**: PCB order parameter
 
 ## Hardware design
 
-The detailed hardware design guide is in [DESIGN.md](DESIGN.md). It covers:
-
-- Overall architecture and major blocks
-- Component selection and board organization
-- How to create a custom derivative board
-- Manufacturing and validation recommendations
+> 📖 **Full guide: [DESIGN.md](DESIGN.md)**: overall architecture, component selection and board organization, custom derivative boards, manufacturing and validation recommendations.
 
 Useful resources:
 
@@ -185,7 +242,9 @@ Useful resources:
 
 ## Firmware development
 
-The STM32G473 runs ArduPilot AP_Periph. The board configuration (`hwdef.dat`, `defaults.parm`) is in [firmware](firmware), and the build and DroneCAN bring-up steps are in [firmware/README.md](firmware/README.md) and [DESIGN.md](DESIGN.md).
+> 📖 **Full guide: [firmware/README.md](firmware/README.md)**: pin mapping, build, flashing, mosaic-G5 configuration and AP_Periph parameters.
+
+The STM32G473 runs ArduPilot AP_Periph. The board configuration (`hwdef.dat`, `defaults.parm`) is in [firmware/SeptentrioG5Fly](firmware/SeptentrioG5Fly).
 
 ## Repository structure
 
@@ -195,7 +254,7 @@ The STM32G473 runs ArduPilot AP_Periph. The board configuration (`hwdef.dat`, `d
 
 ## Contributing
 
-Read [GUIDELINES.md](GUIDELINES.md) before contributing, and [VERSIONING.md](VERSIONING.md) for the board versions and the changes between them.
+> 📖 **Read first: [GUIDELINES.md](GUIDELINES.md)** (contribution rules) and **[VERSIONING.md](VERSIONING.md)** (board versions and changes between them).
 
 # License
 
